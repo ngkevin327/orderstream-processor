@@ -10,6 +10,10 @@ class VerifyPaymentJob
             return;
         }
 
+        $policy = new RetryPolicy;
+        $attempt = isset($data['attempt']) ? (int) $data['attempt'] : 1;
+        $policy->delaySecondsForAttempt($attempt);
+
         $job->delete();
     }
 }
