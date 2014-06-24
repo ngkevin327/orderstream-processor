@@ -12,6 +12,12 @@ return array(
             'port' => getenv('REDIS_PORT') ?: 6379,
             'database' => 0,
         ),
+        'rabbitmq' => array(
+            'driver' => 'rabbitmq',
+            'queue' => 'fulfillment',
+            'host' => getenv('RABBITMQ_HOST') ?: '127.0.0.1',
+            'port' => getenv('RABBITMQ_PORT') ?: 5672,
+        ),
         'failed' => array(
             'driver' => 'database',
             'database' => 'mysql',
